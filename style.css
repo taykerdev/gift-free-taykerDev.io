@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden; overflow-y: auto;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 48%, #21182b 0%, #10101e 50%, #070812 100%);
+  color: #f8f0f4; font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+.snow { position: fixed; inset: 0; pointer-events: none; opacity: .42; z-index: 0;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#d5cce7 1.4px, transparent 2px);
+  background-size: 75px 75px, 125px 125px; background-position: 0 0, 35px 50px;
+  animation: snowfall 18s linear infinite;
+}
+@keyframes snowfall { to { background-position: 0 500px, 35px 650px; } }
+.ambient { position: fixed; width: 300px; height: 300px; border-radius: 50%; filter: blur(100px); opacity: .16; pointer-events: none; }
+.ambient-one { background: #f32e5a; top: 12%; right: 5%; }
+.ambient-two { background: #7254ce; bottom: 8%; left: 5%; }
+.scene { width: min(92vw, 700px); text-align: center; position: relative; z-index: 1; padding: 34px 18px; }
+.eyebrow { color: #d7bdcc; font-size: 14px; letter-spacing: .5px; margin-bottom: 12px; }
+.eyebrow span { color: #ff627b; padding: 0 8px; }
+h1 { font-size: clamp(42px, 8vw, 76px); font-weight: 800; margin: 0; line-height: 1.25; }
+h1 span { color: #ff526c; text-shadow: 0 0 28px #ff526c35; }
+.subtitle { font-size: clamp(17px, 3vw, 24px); color: #e2d5e1; margin: 16px 0 10px; }
+.description { max-width: 540px; margin: 0 auto 22px; color: #bdb4c9; line-height: 2; font-size: 15px; }
+.gift-button { border: 0; background: transparent; color: inherit; cursor: pointer; display: flex;
+  flex-direction: column; align-items: center; width: 100%; padding: 0; font-family: inherit; }
+.gift { width: 260px; height: 250px; position: relative; margin: 8px auto 16px; filter: drop-shadow(0 18px 28px #f22a4c22); transition: transform .4s; }
+.gift-button:hover .gift { transform: translateY(-7px) scale(1.025); }
+.box { position: absolute; bottom: 0; left: 12px; width: 236px; height: 175px;
+  background: linear-gradient(110deg, #282236, #11111e 60%, #241728); border: 1px solid #754253; border-radius: 7px; }
+.front-ribbon { position: absolute; left: 88px; top: 0; bottom: 0; width: 58px;
+  background: linear-gradient(90deg, #b91e3a, #ff526c, #a91635); }
+.snow-deco { position: absolute; bottom: 20px; width: 100%; color: #8a7b91; font-size: 25px; }
+.lid { position: absolute; z-index: 2; top: 48px; left: 0; width: 260px; height: 52px;
+  background: linear-gradient(100deg, #39283e, #1a1726); border: 1px solid #b3455c; border-radius: 6px; transition: transform .8s ease, opacity .8s; }
+.lid .ribbon { position: absolute; left: 100px; top: -1px; height: 52px; width: 58px; background: linear-gradient(90deg, #c12340, #ff526c, #b11b37); }
+.bow { position: absolute; top: -32px; left: 105px; width: 50px; height: 36px; border: 12px solid #ff526c; border-radius: 70% 70% 15% 70%; transform: rotate(25deg); }
+.glow { position: absolute; inset: 70px -30px 0; z-index: -1; background: #ff3655; filter: blur(45px); opacity: .12; transition: opacity .8s; }
+.sparkles { position: absolute; top: 95px; width: 100%; color: #ff8193; font-size: 23px; opacity: .7; animation: twinkle 2s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .2; transform: scale(.92); } }
+.button-text { border: 1px solid #ff526c; border-radius: 50px; padding: 12px 32px; font-size: 19px; font-weight: 700;
+  box-shadow: 0 0 24px #ff465c20; transition: background .3s, transform .3s; }
+.button-text span { margin-left: 8px; }
+.gift-button:hover .button-text { background: #ff465c16; transform: scale(1.03); }
+.message { min-height: 28px; color: #ffc0ce; font-size: 17px; margin-top: 19px; opacity: 0; transition: opacity .5s; }
+.bottom-flake { color: #aaa1bc; margin-top: 18px; font-size: 13px; }
+.open .lid { transform: translateY(-115px) rotate(-12deg); opacity: .15; }
+.open .glow { opacity: .5; }
+.open .gift { animation: pop .65s ease; }
+@keyframes pop { 50% { transform: scale(1.08); } }
+.open .message { opacity: 1; }
+@media (max-width: 480px) {
+  .scene { padding: 24px 12px; }
+  .description { font-size: 14px; }
+  .gift { transform: scale(.85); margin-bottom: 0; }
+  .gift-button:hover .gift { transform: translateY(-5px) scale(.88); }
+}
